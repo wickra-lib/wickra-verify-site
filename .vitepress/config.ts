@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitepress'
+import { applySeo, productSite, sitemapItems } from './seo'
 import wasm from 'vite-plugin-wasm'
 import topLevelAwait from 'vite-plugin-top-level-await'
 
@@ -36,6 +37,10 @@ const structuredData = {
   ],
 }
 
+// Per-page canonical, title, description, og/twitter tags and JSON-LD; thin
+// API/security/privacy pages leave the index. See seo.ts.
+const SEO = productSite('https://verify.wickra.org', 'Wickra Verify')
+
 export default defineConfig({
   title: 'Wickra Verify',
   description:
@@ -46,7 +51,7 @@ export default defineConfig({
   // Served at the domain root (verify.wickra.org via Cloudflare Pages).
   base: '/',
 
-  sitemap: { hostname: 'https://verify.wickra.org' },
+  sitemap: { hostname: 'https://verify.wickra.org', transformItems: sitemapItems },
 
   // README.md is repo documentation, not a site page — keep it out of the build.
   srcExclude: ['README.md'],
@@ -60,34 +65,24 @@ export default defineConfig({
     ['link', { rel: 'manifest', href: '/site.webmanifest' }],
     ['meta', { name: 'theme-color', content: '#0ea5e9' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: 'Wickra Verify — confirm or refute a claimed backtest report' }],
-    [
-      'meta',
-      {
-        property: 'og:description',
-        content:
-          'Hand over a (strategy, data, claimed report) triple and get a deterministic verdict — confirmed or refuted — that anyone can recompute in ten languages.',
-      },
-    ],
-    ['meta', { property: 'og:image', content: 'https://verify.wickra.org/og-banner.webp' }],
+    ['meta', { property: 'og:image', content: 'https://verify.wickra.org/og-card.jpg' }],
+    ['meta', { property: 'og:image:type', content: 'image/jpeg' }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'Wickra Verify — Confirmed, or refuted.' }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://verify.wickra.org/og-banner.webp' }],
+    ['meta', { name: 'twitter:image', content: 'https://verify.wickra.org/og-card.jpg' }],
+    ['meta', { name: 'twitter:image:alt', content: 'Wickra Verify — Confirmed, or refuted.' }],
     ['script', { type: 'application/ld+json' }, JSON.stringify(structuredData)],
   ],
 
-  transformPageData(pageData) {
-    const path = pageData.relativePath.replace(/(?:index)?\.md$/, '')
-    const canonical = `https://verify.wickra.org/${path}`
-    pageData.frontmatter.head ??= []
-    pageData.frontmatter.head.push(
-      ['link', { rel: 'canonical', href: canonical }],
-      ['meta', { property: 'og:url', content: canonical }],
-    )
+  transformPageData(pageData, ctx) {
+    applySeo(pageData, ctx, SEO)
   },
 
   themeConfig: {
     siteTitle: 'Wickra Verify',
-    logo: { src: '/wickra-mark.svg', alt: 'Wickra Verify' },
+    logo: { src: '/wickra-mark.svg', alt: 'Wickra Verify', width: 30, height: 30 },
     logoLink: 'https://wickra.org/',
 
     nav: [
@@ -97,15 +92,15 @@ export default defineConfig({
       {
         text: 'API',
         items: [
-          { text: 'Rust', link: '/api/rust' },
-          { text: 'Python', link: '/api/python' },
-          { text: 'Node', link: '/api/node' },
-          { text: 'WASM', link: '/api/wasm' },
-          { text: 'C', link: '/api/c' },
-          { text: 'C#', link: '/api/csharp' },
-          { text: 'Go', link: '/api/go' },
-          { text: 'Java', link: '/api/java' },
-          { text: 'R', link: '/api/r' },
+          { text: 'Rust API', link: '/api/rust' },
+          { text: 'Python API', link: '/api/python' },
+          { text: 'Node API', link: '/api/node' },
+          { text: 'WASM API', link: '/api/wasm' },
+          { text: 'C API', link: '/api/c' },
+          { text: 'C# API', link: '/api/csharp' },
+          { text: 'Go API', link: '/api/go' },
+          { text: 'Java API', link: '/api/java' },
+          { text: 'R API', link: '/api/r' },
         ],
       },
       { text: 'GitHub', link: 'https://github.com/wickra-lib/wickra-verify' },
@@ -202,6 +197,9 @@ export default defineConfig({
   },
 
   markdown: {
+    // No permalink anchor in the H1: its zero-width-space symbol became part of
+    // the heading text that search engines read.
+    anchor: { level: [2, 3, 4, 5, 6] },
     theme: { light: 'github-light', dark: 'github-dark' },
     lineNumbers: false,
   },
