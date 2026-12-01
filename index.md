@@ -1,15 +1,17 @@
 ---
 layout: home
-title: "Wickra Verify — Confirm or refute a claimed backtest report against its strategy and data, deterministically, in ten languages"
+title: "Wickra Verify — confirm or refute a claimed backtest report"
 titleTemplate: false
 
 hero:
-  name: "Wickra Verify"
+  name: "Wickra Verify "
   text: "Confirmed, or refuted."
   tagline: "Hand over a (strategy, data, claimed report) triple and get a deterministic verdict — confirmed or refuted — that anyone can recompute in ten languages."
   image:
     src: /wickra-mark.svg
     alt: "Wickra Verify"
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
