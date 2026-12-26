@@ -12,11 +12,12 @@ Published backtest results are usually unfalsifiable — the strategy, the data 
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved and
-free for any use, including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-verify).
+The comparison core and the CLI, which exits non-zero on a refuted claim, are in
+[wickra-lib/wickra-verify](https://github.com/wickra-lib/wickra-verify). License:
+[MIT](https://github.com/wickra-lib/wickra-verify/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-verify/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Verify is software, **not** a trading system, and is provided **as-is with no
-warranty**. It does not give financial advice. Use it at your own risk.
+A verdict judges a report against its own inputs, and nothing beyond them.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

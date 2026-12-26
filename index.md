@@ -51,20 +51,19 @@ const installTabs = [
 
 ## Install
 
-The same engine from every language — native Rust, Python, Node.js and WASM, plus a C
-ABI for C, C++, C#, Go, Java and R.
+You do not need the language the claim was made in: a report from an R script can be
+checked from Node.js, one from Go in the browser.
 
 <InstallTabs :tabs="installTabs" />
 
-The [API pages](/api/rust) carry a quick start per language; the
-[repository README](https://github.com/wickra-lib/wickra-verify#readme) the same in one place.
+A claim checked in each language: [API pages](/api/rust).
 
 ## Built on the Wickra core
 
-Wickra Verify is part of the [Wickra](https://wickra.org) ecosystem — one indicator core,
-twenty-three products, the same ten-language binding surface in every one of them,
-checked byte-for-byte by a golden corpus in every repository.
+The recomputation is a plain [`wickra-backtest`](https://github.com/wickra-lib/wickra-backtest)
+run over the data you were given; `verify` then compares the claimed report with it field by
+field, and `explain` puts the differences into words. A claim pinned as a hash instead of a
+report belongs to [Wickra Proof](https://proof.wickra.org).
 
-> Wickra Verify is a software library, not a trading system, and gives no financial
-> advice — its outputs are deterministic transforms of the input data and do not
-> predict future returns. Use it at your own risk.
+> Confirmed means the numbers follow from the inputs, not that the inputs were fair.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
