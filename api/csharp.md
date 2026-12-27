@@ -11,7 +11,7 @@ dotnet add package Wickra.Verify
 The binding is a thin, faithful surface over the same command boundary every other binding drives, so a request built here produces the same canonical bytes it would in Rust, Python or Go.
 
 ```csharp
-using WickraVerify;
+using Wickra.Verify;
 
 using var handle = new Verifier();
 string response = handle.Command("""{"cmd":"version"}""");
