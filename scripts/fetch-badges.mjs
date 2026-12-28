@@ -31,7 +31,7 @@ const badges = [
   { alt: 'CodeQL', slug: 'codeql', src: `${PROFILE}/codeql.svg`, href: 'https://github.com/wickra-lib/wickra-verify/actions/workflows/codeql.yml' },
   { alt: 'codecov', slug: 'codecov', src: `${PROFILE}/codecov.svg`, href: 'https://codecov.io/gh/wickra-lib/wickra-verify' },
   { alt: 'GitHub release', slug: 'release', src: 'https://img.shields.io/github/v/release/wickra-lib/wickra-verify?logo=github&color=green', href: 'https://github.com/wickra-lib/wickra-verify/releases/latest' },
-  { alt: 'crates.io', slug: 'crates', src: 'https://img.shields.io/crates/v/wickra-verify.svg?logo=rust&color=orange', href: 'https://crates.io/crates/wickra-verify' },
+  { alt: 'crates.io', slug: 'crates', src: 'https://img.shields.io/crates/v/wickra-verify-cli.svg?logo=rust&color=orange', href: 'https://crates.io/crates/wickra-verify-cli' },
   { alt: 'PyPI', slug: 'pypi', src: 'https://img.shields.io/pypi/v/wickra-verify.svg?logo=pypi&color=blue', href: 'https://pypi.org/project/wickra-verify/' },
   { alt: 'npm', slug: 'npm', src: 'https://img.shields.io/npm/v/wickra-verify.svg?logo=npm&color=red', href: 'https://www.npmjs.com/package/wickra-verify' },
   { alt: 'NuGet', slug: 'nuget', src: 'https://img.shields.io/nuget/v/Wickra.Verify.svg?logo=nuget&color=blue', href: 'https://www.nuget.org/packages/Wickra.Verify' },
@@ -40,7 +40,7 @@ const badges = [
   { alt: 'r-universe', slug: 'r-universe', src: 'https://wickra-lib.r-universe.dev/badges/wickra-verify', href: 'https://wickra-lib.r-universe.dev' },
   { alt: 'License: MIT OR Apache-2.0', slug: 'license', src: `${PROFILE}/license.svg`, href: 'https://github.com/wickra-lib/wickra-verify#license' },
   { alt: 'OpenSSF Scorecard', slug: 'scorecard', src: `${PROFILE}/scorecard.svg`, href: 'https://scorecard.dev/viewer/?uri=github.com/wickra-lib/wickra-verify' },
-  { alt: 'OpenSSF Best Practices', slug: 'best-practices', src: `${PROFILE}/best-practices.svg`, href: 'https://www.bestpractices.dev/' },
+  { alt: 'OpenSSF Best Practices', slug: 'best-practices', src: `${PROFILE}/best-practices.svg`, href: 'https://www.bestpractices.dev/projects/18843' },
   { alt: 'Build provenance', slug: 'provenance', src: `${PROFILE}/provenance.svg`, href: 'https://github.com/wickra-lib/wickra-verify/attestations' },
   { alt: 'Verified across 10 languages', slug: 'verified', src: `${PROFILE}/verified.svg`, href: 'https://github.com/wickra-lib/wickra-verify/tree/main/golden' },
 ]

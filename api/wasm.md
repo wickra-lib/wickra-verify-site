@@ -6,15 +6,14 @@ host). A doctored `claimed_report` cannot pass, because verification recomputes
 rather than trusting the supplied numbers. Built with [wasm-bindgen].
 
 ```bash
-npm install wickra-verify-wasm
+npm install wickra-verify-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 Everything goes through a `Verifier` driven by JSON commands — the same command protocol every Wickra binding shares.
 
 ```js
-import init, { Verifier } from "wickra-verify-wasm";
-
-await init(); // load the .wasm module (web target)
+import { Verifier } from "wickra-verify-wasm";
 
 const verifier = new Verifier(); // default tolerances; new Verifier('{"atol":1e-9,"rtol":1e-6}') to override
 

@@ -3,13 +3,7 @@ title: Benchmarks
 description: "wickra-verify ships a Criterion bench crate (crates/verify-bench) measuring the cost of verify (recompute the backtest with the wickra-backtest engine + compare the report…"
 ---
 
-# Benchmarks
-
-::: tip Looking for the indicator library's numbers?
-This page is about Wickra Verify. Wickra's own indicator benchmarks — the
-comparison against TA-Lib, talipp, pandas-ta and the other Rust TA crates —
-live at [wickra.org](https://wickra.org/benchmarks).
-:::
+# Wickra Verify benchmarks
 
 `wickra-verify` ships a Criterion bench crate (`crates/verify-bench`) measuring
 the cost of `verify` (recompute the backtest with the `wickra-backtest` engine +
@@ -42,5 +36,3 @@ Run locally:
 ```bash
 cargo bench -p verify-bench
 ```
-
-The numbers above are the ones in the repository's [`BENCHMARKS.md`](https://github.com/wickra-lib/wickra-verify/blob/main/BENCHMARKS.md), measured with the commands it names.
